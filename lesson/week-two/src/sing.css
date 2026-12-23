@@ -1,0 +1,533 @@
+.sing .lead .line {
+  gap: 11px;
+}
+.sing .musicStage {
+  display: grid;
+  gap: 13px;
+  align-self: start;
+}
+.sing .scoreFrame {
+  border-radius: 21px;
+  overflow: hidden;
+  background: #16284b;
+  position: relative;
+}
+#stave {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sing .scoreKeys {
+  background: #102637;
+  color: white;
+  padding: 14px 19px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.sing .scoreKeys > div {
+  font-size: 14px;
+  font-weight: 640;
+  color: #d3eae4;
+}
+.sing .scoreKeys button {
+  background: #28485d;
+  color: white;
+  border: 1px solid #ffffff38;
+}
+.sing .scoreKeys button.primary {
+  background: #89f1d7;
+  color: #062e30;
+}
+.sing .scoreKeys button.rec {
+  background: #b23e38;
+}
+.sing .scoreKeys button:disabled {
+  opacity: 0.63;
+}
+.sing .scoreKeys button[aria-pressed='true'] {
+  background: #f9de91;
+  color: #281b24;
+}
+.sing .control-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.sing .control-note > div {
+  flex: 1;
+  min-width: 0;
+}
+.sing .control-note button {
+  justify-content: center;
+}
+.sing .control-note .line {
+  gap: 6px;
+}
+.sing .note-name {
+  font-size: 19px;
+  font-weight: 730;
+  color: #102f39;
+}
+.sing .line .staffStep {
+  background: #ebf3f2;
+}
+.sing .side {
+  gap: 14px;
+}
+.sing h3 {
+  font-size: 17px;
+}
+.sing .musical {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sing .pill {
+  color: #126657;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #e3f5ef;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sing .summaryHead {
+  background: #f0f4f4;
+  border-radius: 14px;
+  padding: 14px;
+}
+.sing #accuracy {
+  font-size: 24px;
+  font-weight: 750;
+  color: #173343;
+  line-height: 1.4;
+}
+.sing .readOut {
+  position: relative;
+  margin: 8px 0 6px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+}
+.sing .readOut:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 9px;
+  border-radius: 10px;
+  background: linear-gradient(to right, #f5bc87, #f5bc87 32%, #85c9b2 33% 67%, #f5bc87 68%, #f5bc87);
+}
+.sing .readOut b {
+  position: absolute;
+  width: 4px;
+  height: 27px;
+  top: 0;
+  background: #173f47;
+  border-radius: 7px;
+  box-shadow: 0 0 0 2px #fff;
+}
+.sing .readOut:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 22px;
+  background: #1c5d5464;
+}
+.sing .muted-line {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  color: var(--sub);
+  font-size: 12px;
+}
+.sing .problemBar button {
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  justify-content: space-between;
+  padding: 8px 12px;
+  height: auto;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.sing .problemBar {
+  display: grid;
+  gap: 7px;
+  max-height: 185px;
+  overflow: auto;
+}
+.sing .ctrl-bottom {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sing .ctrl-bottom button {
+  flex: 1;
+}
+.sing .statusText {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.sing #mIndicator {
+  display: none;
+}
+.sing .exercise-tools {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.sing .tuneChip {
+  border-color: var(--edge);
+}
+.sing .showDemo {
+  font-size: 13px;
+}
+.sing .field-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sing .field-pair select {
+  max-width: 68%;
+}
+.sing .tight {
+  display: grid;
+  gap: 8px;
+}
+.sing .quick {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sing .quick button {
+  flex: 1;
+}
+.sing .feedback {
+  font-size: 14px;
+  color: var(--sub);
+}
+.sing .subbar {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+}
+.sing #stopNow {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  color: #ffebe9;
+  background: #9d3838;
+  border: 0;
+}
+@media (max-width: 1120px) and (min-width: 891px) {
+  .sing .scoreKeys > div {
+    font-size: 12px;
+  }
+  .sing .scoreKeys .line {
+    gap: 5px;
+  }
+  .sing .scoreKeys button {
+    padding-inline: 9px;
+  }
+  .sing .control-note {
+    gap: 6px;
+  }
+  .sing .control-note .square {
+    width: 36px;
+    min-width: 35px;
+  }
+  .sing .control-note button {
+    padding: 0 8px;
+  }
+  .sing .note-name {
+    font-size: 16px;
+  }
+}
+@media (max-width: 890px) {
+  .sing .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    align-items: start;
+  }
+  .sing .side .full {
+    grid-column: 1/-1;
+  }
+  .sing .scoreFrame {
+    border-radius: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .sing .side {
+    display: flex;
+    align-items: stretch;
+  }
+  .sing .lead {
+    align-items: center;
+    gap: 6px;
+  }
+  .sing .lead .line {
+    gap: 5px;
+  }
+  .sing .lead h2 {
+    font-size: 18px;
+  }
+  .sing .lead button {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 0 10px;
+  }
+  .sing .lead .kicker {
+    font-size: 11px;
+  }
+  .sing .scoreKeys {
+    padding: 9px;
+    gap: 7px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sing .scoreKeys .line {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .sing .scoreKeys .line button {
+    padding-inline: 4px;
+    font-size: 13px;
+    min-height: 40px;
+    gap: 4px;
+  }
+  .sing .scoreKeys > div {
+    font-size: 12px;
+    text-align: center;
+  }
+  .sing .lead .tuneChip .ic {
+    display: none;
+  }
+  .sing .control-note {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 10px 11px;
+  }
+  .sing .control-note > .line {
+    grid-row: 1;
+    grid-column: 2;
+    justify-content: end;
+  }
+  .sing .control-note .primary {
+    grid-row: 2;
+    grid-column: 1/3;
+  }
+  .sing .control-note button.square {
+    min-width: 40px;
+    min-height: 38px;
+  }
+  .sing .musicStage {
+    gap: 10px;
+  }
+  .sing .note-name {
+    font-size: 17px;
+  }
+  .sing .lead .square {
+    min-width: 36px;
+    width: 36px;
+  }
+  .sing .summaryHead {
+    padding: 10px 13px;
+  }
+  .sing .side {
+    gap: 10px;
+  }
+  .sing .problemBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sing .problemBar button {
+    font-size: 12px;
+    padding: 4px 7px;
+  }
+  .sing #accuracy {
+    font-size: 19px;
+  }
+  .sing .problemBar .ic {
+    display: none;
+  }
+  .sing .subbar > button .ic {
+    display: none;
+  }
+  .sing .lead .line {
+    min-width: 0;
+  }
+  .sing .quick button {
+    padding: 0 7px;
+  }
+  .sing .quick button .ic {
+    display: none;
+  }
+  .sing .control-note .muted {
+    font-size: 12px;
+  }
+  .sing .scoreFrame {
+    border-radius: 15px;
+  }
+  .sing .lead h2 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 365px) {
+  .sing .scoreKeys .ic {
+    width: 15px;
+    height: 15px;
+  }
+  .sing .tuneChip {
+    padding: 0 6px !important;
+    font-size: 12px !important;
+  }
+  .sing .lead .kicker {
+    font-size: 10px;
+  }
+  .sing .control-note .muted {
+    font-size: 11px;
+  }
+  .sing .scoreKeys .line button {
+    font-size: 12px;
+  }
+}
+
+dialog.earSheet {
+  width: min(95vw, 850px, max(620px, 115dvh));
+}
+dialog.earSheet::backdrop {
+  background: #102439;
+  backdrop-filter: blur(7px);
+}
+.earSheet .dBody {
+  padding: 14px 19px 16px;
+}
+#ear {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#blindScore {
+  width: 100%;
+  border-radius: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.earReply,
+.earTop,
+.earBottom,
+.earRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.earTop p {
+  color: #466269;
+  font-size: 14px;
+  margin: 3px 0 0;
+}
+.earRow {
+  justify-content: center;
+  gap: 6px;
+}
+.earRow button {
+  padding: 0 12px;
+}
+.earRow button[aria-pressed='true'] {
+  color: #402e06;
+  background: #ffe999;
+  border-color: #efcb56;
+}
+.earReply {
+  border-radius: 12px;
+  background: #f2f6f7;
+  font-size: 15px;
+  padding: 11px 16px;
+}
+#earAt {
+  text-align: center;
+  font-size: 16px;
+  min-width: 140px;
+}
+@media (max-width: 690px) {
+  .earTop,
+  .earBottom {
+    flex-direction: column;
+    text-align: center;
+  }
+  .earSheet .dBody {
+    padding: 13px 10px 12px;
+  }
+  .earReply {
+    font-size: 14px;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+    padding: 10px 5px;
+  }
+  .earRow button {
+    padding: 0 10px;
+    min-height: 41px;
+  }
+  #ear {
+    gap: 10px;
+  }
+}
+@media (min-width: 620px) and (max-height: 570px) {
+  dialog.earSheet {
+    width: 96vw;
+    max-height: 96dvh;
+  }
+  .earSheet header {
+    padding: 5px 12px;
+  }
+  .earSheet .dBody {
+    padding: 8px 10px;
+  }
+  #ear {
+    grid-template-columns: minmax(0, 1fr) 265px;
+    align-items: center;
+    gap: 5px 10px;
+  }
+  #blindScore {
+    grid-column: 1;
+    grid-row: 1/4;
+  }
+  .earTop,
+  .earBottom,
+  .earReply {
+    grid-column: 2;
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+  .earTop p {
+    display: none;
+  }
+  .earRow button {
+    padding: 0 9px;
+    min-height: 39px;
+  }
+  .earSheet h3,
+  .earSheet header h2 {
+    font-size: 16px;
+  }
+  .earReply {
+    font-size: 13px;
+    padding: 6px 3px;
+  }
+}

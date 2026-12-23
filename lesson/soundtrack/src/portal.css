@@ -1,0 +1,22 @@
+/* Keep the original transport and direction controls on screen on a small phone.
+   Only the portal edition needs a back control. Give it the space of the duplicate wordmark. */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  body:has([data-dd365-shell="portal"]) { --dd365-inset: 0px; }
+  [data-dd365-shell="portal"] [data-dd365-bar] {
+    position:absolute; inset-inline-start:max(14px,env(safe-area-inset-left)); top:5px;
+    height:44px; padding:0 4px; width:100px; gap:4px; background:transparent; z-index:3;
+  }
+  [data-dd365-shell="portal"] [data-dd365-bar] a {
+    color:var(--amber); display:flex; white-space:nowrap; flex-shrink:0; height:44px;
+  }
+  [data-dd365-shell="portal"] [data-dd365-user] {display:none}
+  [data-dd365-shell="portal"] [data-dd365-name] {font-size:11px; color:var(--dim)}
+  body:not(.large) [data-dd365-shell="portal"] #top { padding-inline-start:105px; }
+  [data-dd365-shell="portal"] #top .brand { display:none; }
+  body.watchFilm [data-dd365-bar], body:has(.cinema) [data-dd365-bar] { visibility:hidden; }
+}
+@media (max-height:520px) and (min-width:540px) and (max-width:610px) {
+  [data-dd365-shell="portal"] [data-dd365-name] { display:none; }
+  [data-dd365-shell="portal"] [data-dd365-bar] {width:64px;}
+  body:not(.large) [data-dd365-shell="portal"] #top {padding-inline-start:68px;}
+}
