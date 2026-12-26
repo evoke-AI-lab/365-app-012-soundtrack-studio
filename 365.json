@@ -1,14 +1,34 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "soundtrack-studio",
+  "name": {
+    "zh-HK": "聲畫實驗室",
+    "en": "Soundtrack Studio"
+  },
+  "tagline": {
+    "zh-HK": "渡輪快要靠岸。她在等候重逢，還是準備告別？",
+    "en": "The ferry is approaching. Is this a reunion or a farewell?"
+  },
+  "description": {
+    "zh-HK": "從 12 種曲風、24 段音樂出發，為同一段影片配上兩版演奏。用圖卡認識音色和節奏，自行剪輯短片，最後在全班配樂展比較關鍵時刻。",
+    "en": "Compare two scores for one scene. Explore 24 recordings across 12 genres, practise with listening cards, cut a short film and compare cues in a class showcase."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "cross"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
-  "screenshots": []
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-012-soundtrack-studio",
+  "author": "DD365",
+  "screenshots": [
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/preview.webp"
+  ],
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/icon.png"
 }

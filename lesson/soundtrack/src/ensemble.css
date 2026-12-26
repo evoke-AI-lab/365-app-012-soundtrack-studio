@@ -1,0 +1,594 @@
+/* Whole-class audition. The same colour follows a cue in the instrument,
+   the listening guide, and a student's row in the gallery. */
+dialog.ensembleRoom {
+  width: min(1180px, 96vw);
+  max-height: 95svh;
+  background: #181923;
+  padding: 0 clamp(14px, 2vw, 28px) 21px;
+  border-radius: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.ensembleRoom .sheetTop {
+  background: #181923;
+  padding-block: 14px;
+}
+.enBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+.enMonitor,
+.enClass {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.enMonitor {
+  grid-template-rows: auto auto auto auto;
+}
+.enFilm {
+  overflow: hidden;
+  position: relative;
+  background: #0b0c10;
+  isolation: isolate;
+  border-radius: 17px;
+}
+.enFilm canvas {
+  background: #0b0c10;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 43svh;
+  object-fit: contain;
+  height: auto;
+}
+.enFilm > div {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(transparent, #08070bac);
+  padding: 40px 15px 13px;
+  font-size: 14px;
+  font-weight: 680;
+}
+.enFilm b,
+.enFilm output {
+  border-radius: 9px;
+  background: #111420d9;
+  box-shadow: inset 0 0 0 1px #ffffff15;
+  padding: 6px 12px;
+}
+.enFilm b {
+  color: var(--mint);
+}
+.enFilm output {
+  color: #fff;
+}
+.enBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.enBar > div,
+.enTitle,
+.enSend,
+.enFoot,
+.enHints,
+.enKey,
+.enActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.enBar > div:first-child,
+.enTitle,
+.enFoot {
+  flex-wrap: wrap;
+}
+.enBar > div:first-child b {
+  font-size: 16px;
+}
+#enWindow {
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--gold);
+}
+#enSeconds {
+  width: 100%;
+  height: 27px;
+  display: block;
+  touch-action: pan-y;
+}
+.enBar .enMarks {
+  justify-content: flex-start;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 1px 4px;
+}
+.enMarks small,
+.enMark,
+.enFlat {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.enMark,
+.enFlat {
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-weight: 620;
+}
+.enMark {
+  color: #e3e3ee;
+  background: #282a38;
+  min-height: 34px;
+}
+.enFlat {
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.enFlat .ico {
+  width: 16px;
+}
+.enMark[aria-pressed='true'] {
+  color: #1b2d2c;
+  background: var(--mint);
+}
+.enActions .btn {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 8px;
+}
+.enRelay {
+  background: #e1f2ed;
+  color: #152522;
+}
+.enRelay[aria-pressed='true'] {
+  background: #70d2b4;
+}
+.enStatus {
+  color: #e7d1b1;
+  font-size: 14px;
+  line-height: 1.58;
+  min-height: 1.55em;
+}
+.enTitle b {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.enTitle .btn {
+  padding: 7px 13px;
+  margin-left: auto;
+  min-height: 41px;
+}
+#enList {
+  max-height: clamp(212px, 48svh, 520px);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  overflow: auto;
+  padding: 3px 4px 3px 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #565872 transparent;
+  border-radius: 15px;
+}
+.enLine {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  grid-template-columns: 44px minmax(0, 1fr);
+  background: #21232e;
+  border-radius: 14px;
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px #ffffff0b;
+}
+.enLine:has(.enWork[aria-pressed='true']) {
+  box-shadow: inset 0 0 0 1.5px var(--hue);
+}
+.enLine.audible {
+  background: #313441;
+  outline: 2px solid var(--hue);
+}
+.enLine .enHear {
+  background: #ffffff10;
+  color: var(--hue);
+  width: 42px;
+  height: 42px;
+}
+.enLine.audible .enHear {
+  background: var(--hue);
+  color: #10242c;
+}
+.enWork {
+  line-height: 1.3;
+  display: grid;
+  min-width: 0;
+  text-align: left;
+  align-items: center;
+  grid-template-columns: 75px minmax(0, 1fr);
+  padding: 5px;
+  gap: 5px 10px;
+  min-height: 76px;
+  border-radius: 10px;
+}
+.enKey {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  color: var(--hue);
+  grid-row: span 2;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.enKey i {
+  font-size: 14px;
+  font-style: normal;
+  width: 23px;
+  height: 23px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #ffffff3a;
+  color: #d3d6e3;
+}
+.enWork[aria-pressed='true'] .enKey i {
+  background: var(--hue);
+  border-color: var(--hue);
+  color: #171a1e;
+}
+.enPlot {
+  position: relative;
+  display: block;
+  background: #11131c;
+  isolation: isolate;
+  border-radius: 6px;
+  height: clamp(36px, 4.8svh, 51px);
+  overflow: hidden;
+}
+.enPlot:before,
+.enPlot:after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+}
+.enPlot:before {
+  left: var(--from);
+  width: var(--span);
+  background: #ffffff16;
+  z-index: -1;
+}
+.enPlot:after {
+  left: var(--needle);
+  width: 1.5px;
+  background: white;
+  transform: translateX(-50%);
+}
+.enTrace {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.enHints {
+  font-weight: 600;
+  gap: 3px;
+  flex-wrap: wrap;
+  color: #e4e5ed;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.enVol {
+  color: #c6c6d2;
+}
+.enFoot {
+  min-height: 48px;
+}
+#enChips {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--mint);
+}
+.enFoot .btn {
+  margin-left: auto;
+}
+#enManage:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#enManage .enFlat {
+  min-height: 42px;
+}
+.enSend {
+  margin-top: 17px;
+  padding: 15px;
+  border-radius: 15px;
+  background: #242635;
+  justify-content: flex-start;
+  gap: 16px;
+}
+.enSend p {
+  line-height: 1.6;
+  font-size: 14px;
+  color: #d1d3e2;
+}
+.ensembleRoom details {
+  margin-top: 11px;
+}
+.ensembleRoom [hidden] {
+  display: none;
+}
+@media (min-width: 820px) and (max-width: 1060px) {
+  .enBody {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1fr);
+  }
+  .enWork {
+    grid-template-columns: 61px minmax(0, 1fr);
+    column-gap: 4px;
+  }
+  .enLine {
+    gap: 4px;
+  }
+  .enFoot .btn,
+  .enTitle .btn,
+  .enFlat {
+    padding-inline: 7px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .enTitle b {
+    font-size: 15px;
+  }
+  #enChips {
+    font-size: 13px;
+  }
+}
+@media (max-width: 819px) {
+  dialog.ensembleRoom {
+    width: min(620px, 97vw);
+    max-height: 97svh;
+    border-radius: 18px;
+  }
+  .enBody {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .enMonitor,
+  .enClass {
+    gap: 8px;
+  }
+  .enFilm canvas {
+    max-height: 28svh;
+  }
+  #enList {
+    gap: 7px;
+    max-height: clamp(192px, 32svh, 360px);
+  }
+  .enTitle .btn,
+  .enFoot .btn,
+  .enFlat {
+    min-height: 40px;
+    padding-inline: 9px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .enStatus {
+    min-height: 0;
+  }
+  .enLine {
+    grid-template-columns: 41px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .enWork {
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 5px;
+    min-height: 64px;
+    padding: 3px;
+  }
+  .enLine .enHear {
+    width: 39px;
+    height: 39px;
+  }
+  .enPlot {
+    height: 34px;
+  }
+  .enKey,
+  .enSend p,
+  #enChips,
+  .enStatus {
+    font-size: 13px;
+  }
+  .enActions .btn {
+    font-size: 14px;
+    min-height: 42px;
+  }
+  .enSend {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  .enTitle b,
+  .enBar > div:first-child b {
+    font-size: 15px;
+  }
+  .enTitle {
+    gap: 4px;
+  }
+  .enBar {
+    gap: 4px;
+  }
+  .enFilm > div {
+    padding: 16px 10px 8px;
+    font-size: 13px;
+  }
+  .enBar .enMarks {
+    gap: 6px;
+  }
+  .enMark {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .ensembleRoom .sheetTop {
+    padding-block: 9px;
+  }
+  #enWindow {
+    font-size: 12px;
+  }
+}
+@media (max-width: 408px) {
+  .enTitle .ico,
+  .enFoot .ico {
+    display: none;
+  }
+  .enFoot .btn,
+  .enTitle .btn,
+  .enFlat {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  #enChips {
+    font-size: 12px;
+  }
+  .enKey {
+    font-size: 12px;
+  }
+  .enWork {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+}
+@media (max-height: 500px) and (min-width: 615px) {
+  dialog.ensembleRoom {
+    width: 98vw;
+    max-height: 98svh;
+    border-radius: 16px;
+    padding-inline: 12px;
+  }
+  .enBody {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: 13px;
+  }
+  .enMonitor,
+  .enClass {
+    gap: 6px;
+  }
+  .enFilm canvas {
+    max-height: 39svh;
+  }
+  .enBar .enMarks {
+    display: none;
+  }
+  #enList {
+    max-height: 48svh;
+  }
+  .enBar > div:first-child b,
+  .enTitle b {
+    font-size: 13px;
+  }
+  #enWindow,
+  .enKey,
+  .enStatus,
+  .enLine .enHints,
+  #enChips {
+    font-size: 12px;
+  }
+  .enTitle .btn,
+  .enFlat,
+  .enFoot .btn,
+  .enActions .btn {
+    padding: 6px 9px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .enTitle .ico,
+  .enFoot .ico {
+    display: none;
+  }
+  .ensembleRoom .sheetTop {
+    padding-block: 6px;
+  }
+  .enWork {
+    grid-template-columns: 54px minmax(0, 1fr);
+    column-gap: 4px;
+    min-height: 62px;
+    padding: 3px;
+  }
+  .enLine {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 4px;
+  }
+  .enLine .enHear {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+.enSend {
+  justify-content: space-between;
+}
+.enSend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.enSend p b {
+  color: var(--mint);
+}
+.enSend .btn {
+  font-size: 14px;
+  padding-inline: 12px;
+}
+@media (max-width: 1060px) {
+  .enSend {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 819px) {
+  #enList {
+    max-height: clamp(168px, 26svh, 309px);
+  }
+  .enSend .btn {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .enSend .btn .ico {
+    width: 15px;
+  }
+  .enStatus {
+    line-height: 1.44;
+  }
+  .enMonitor .enFilm canvas {
+    max-height: 25svh;
+  }
+  .enTitle .btn,
+  .enFlat {
+    font-size: 13px;
+  }
+}
+@media (max-width: 378px) {
+  .enSend .btn .ico {
+    display: none;
+  }
+  .enWork .enHints {
+    font-size: 11px;
+  }
+}
+@media (max-height: 500px) and (min-width: 615px) {
+  #enList {
+    max-height: 48svh;
+  }
+  .enMonitor .enFilm canvas {
+    max-height: 39svh;
+  }
+}
