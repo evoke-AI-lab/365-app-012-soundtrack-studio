@@ -1,23 +1,23 @@
 {
   "slug": "soundtrack-studio",
   "name": {
-    "zh-HK": "聲畫實驗室",
-    "en": "Soundtrack Studio"
+    "zh-HK": "電路急修室",
+    "en": "Circuit Bench"
   },
   "tagline": {
-    "zh-HK": "渡輪快要靠岸。她在等候重逢，還是準備告別？",
-    "en": "The ferry is approaching. Is this a reunion or a farewell?"
+    "zh-HK": "燈亮了，你能看見電流走過哪裏嗎？",
+    "en": "The light is on. Can you see the current?"
   },
   "description": {
-    "zh-HK": "從 12 種曲風、24 段音樂出發，為同一段影片配上兩版演奏。用圖卡認識音色和節奏，自行剪輯短片，最後在全班配樂展比較關鍵時刻。",
-    "en": "Compare two scores for one scene. Explore 24 recordings across 12 genres, practise with listening cards, cut a short film and compare cues in a class showcase."
+    "zh-HK": "由亮起一盞燈開始。看電流、測材料、比較分流，再用兩支探針找出故障。",
+    "en": "Light a lamp, trace current, test materials and compare branches. Then use two probes to diagnose a fault."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "cross"
+    "stem"
   ],
   "levels": [
     "primary",
@@ -29,6 +29,10 @@
   "author": "DD365",
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/preview.webp"
+  ],
+  "languages": [
+    "zh",
+    "en"
   ],
   "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/icon.png"
 }
