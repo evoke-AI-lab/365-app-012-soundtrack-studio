@@ -34,5 +34,43 @@
     "zh",
     "en"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-012-soundtrack-studio/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "電路",
+        "電流",
+        "閉合電路",
+        "導體",
+        "並聯",
+        "故障排查",
+        "探針"
+      ],
+      "en": [
+        "electric circuits",
+        "current",
+        "closed loop",
+        "conductors",
+        "parallel branches",
+        "troubleshooting",
+        "probes"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "先讓學生在模擬器找出一條能亮燈的完整路徑，用手指沿電線由電源一端走到另一端。打開開關前，請每人預測哪些燈會熄滅。\n\n轉到有分支的電路，逐次只改一處。請學生選兩個探測位置，寫下預期讀數，再根據測試結果縮小故障範圍。",
+      "en": "Trace a complete path through a lit lamp in the simulator, from one supply terminal to the other. Predict which lamps will go out before opening a switch.\n\nMove to a branched circuit and change one connection at a time. Choose two probe positions, predict the reading and use the result to narrow down the fault."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "有一盞燈熄了，怎樣判斷問題在哪裏？",
+          "en": "How can we locate the fault when one lamp goes out?"
+        },
+        "answer": {
+          "zh-HK": "從仍亮着的支路找出共用部分，再沿熄燈的支路逐段檢查。先說出每次探測能排除哪個可能性，才移動探針。",
+          "en": "Trace the shared section using the branch that still works. Check the unlit branch one section at a time and say which possibility each probe test can rule out."
+        }
+      }
+    ]
+  }
 }

@@ -1,3 +1,4 @@
+import { keeps, isKept, onKept, keptChanged } from './kept.mjs'
 import {activity,workWords,dd365Lessons,beaconWords,freeWords} from '../lib/i18n.ts'
 import {entryLocale} from './room/boundary.mjs'
 import {download} from './room/records.mjs'
@@ -41,10 +42,30 @@ export function start(){
  file.type='file';file.hidden=true;app.append(file)
  head.innerHTML=['undo','redo','save','open','reset','guide'].map(k=>'<button type="button" data-w="'+k+'"></button>').join('')
  const named=k=>$('[data-w="'+k+'"]',head)
+ // Read the same document as Open project, without issuing or cancelling a download receipt.
+ let seen = project.revision()
+ keeps('notebook', {
+   data: () => JSON.parse(project.text()),
+   read(value) {
+     const text = JSON.stringify(value)
+     project.read(text)
+     return text
+   },
+   begun: () => project.revision() > 0,
+   put(text) {
+     if (!project.open(text, project.revision(), false)) throw Error('Project changed')
+     route(code, 'open', building)
+   },
+ })
+ onKept(() => status())
  function status(confirm=null){
+   if (seen !== project.revision()) {
+     seen = project.revision()
+     keptChanged()
+   }
   named('undo').disabled=!project.canUndo()
   named('redo').disabled=!project.canRedo()
-  window.dispatchEvent(new CustomEvent('dd365:project',{cancelable:true,detail:{channel:'project',dirty:project.dirty(),confirm}}))
+  window.dispatchEvent(new CustomEvent('dd365:project',{cancelable:true,detail:{channel:'project',dirty:project.dirty()&&!isKept(),confirm}}))
  }
  let timeout
  function say(message){
